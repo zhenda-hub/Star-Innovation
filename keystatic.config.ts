@@ -1,4 +1,6 @@
-import { config, fields, singleton } from "@keystatic/core";
+import { categories, kinds } from "./src/data/project-options";
+import { offers, custom } from "./src/data/services";
+import { config, fields, singleton, collection } from "@keystatic/core";
 
 const text = (label: string, multiline = false) =>
   fields.text({ label, multiline, validation: { isRequired: true } });
@@ -19,8 +21,50 @@ const offer = (label: string) =>
     }),
   }, { label });
 
+const image = (label: string) => fields.image({
+  label, directory: "src/assets/projects", publicPath: "/project-images/",
+  validation: { isRequired: true },
+});
+const link = (label: string) => fields.text({
+  label, validation: { pattern: { regex: /^(https:\/\/[^\s]+)?$/, message: "请填写 HTTPS 地址或留空" } },
+});
+const options = (values: readonly string[]) => values.map(value => ({ label: value, value }));
+
 export default config({
   storage: { kind: "local" },
+  collections: {
+    projects: collection({
+      label: "作品案例",
+      path: "src/data/projects/*",
+      format: { data: "json" },
+      slugField: "title",
+      columns: ["title", "category", "published", "order"],
+      schema: {
+        title: fields.slug({
+          name: { label: "作品名称", validation: { isRequired: true } },
+          slug: { label: "网址标识", validation: { pattern: { regex: /^[a-z0-9]+(-[a-z0-9]+)*$/, message: "请用小写英文、数字和连字符" } } },
+        }),
+        published: fields.checkbox({ label: "公开展示", defaultValue: false }),
+        featured: fields.checkbox({ label: "首页推荐（按排序取前三项）" }),
+        order: fields.integer({ label: "排序（小数值在前）", defaultValue: 100, validation: { isRequired: true } }),
+        kind: fields.select({ label: "项目性质", options: options(kinds), defaultValue: "自研作品" }),
+        category: fields.select({ label: "分类", options: options(categories), defaultValue: "网站建设" }),
+        summary: text("一句话介绍", true),
+        cover: image("封面图（建议 16:9）"),
+        story: text("项目背景", true),
+        features: fields.array(text("功能"), { label: "核心功能", itemLabel: i => i.value }),
+        tech: fields.array(text("技术"), { label: "技术栈", itemLabel: i => i.value }),
+        gallery: fields.array(fields.object({ image: image("截图"), caption: text("图片说明") }), {
+          label: "项目截图", itemLabel: i => i.fields.caption.value,
+        }),
+        service: fields.select({
+          label: "关联服务", defaultValue: "custom",
+          options: [...offers, custom].map(({ id, title }) => ({ value: id, label: title })),
+        }),
+        url: link("在线体验"), source: link("公开源码"),
+      },
+    }),
+  },
   singletons: {
     company: singleton({
       label: "公司信息与首页",

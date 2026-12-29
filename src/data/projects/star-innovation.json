@@ -1,0 +1,30 @@
+{
+  "title": "星动科技企业官网",
+  "category": "网站建设",
+  "summary": "把服务范围、交付时间和咨询入口放在一起，方便客户比较方案。",
+  "story": "客户从报价页选择服务后，咨询表单会带入对应的服务名称和参考价。维护者在本地后台改一次价格，两个页面一起更新。",
+  "features": [
+    "电脑和手机布局，支持明暗主题",
+    "四款服务报价与定制咨询联动",
+    "本地编辑内容，线上只发布静态页面"
+  ],
+  "tech": [
+    "Astro",
+    "Tailwind CSS",
+    "Keystatic"
+  ],
+  "service": "company",
+  "order": 30,
+  "featured": true,
+  "published": true,
+  "kind": "自研作品",
+  "cover": "/project-images/star-innovation/cover.jpg",
+  "gallery": [
+    {
+      "image": "/project-images/star-innovation/detail.jpg",
+      "caption": "四款标准服务的报价与交付范围"
+    }
+  ],
+  "url": "",
+  "source": ""
+}

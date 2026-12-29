@@ -1,0 +1,30 @@
+{
+  "title": "英语学习知识库",
+  "category": "内容平台",
+  "summary": "从发音和词汇一路学到句型与场景表达，也能搜一个具体问题。",
+  "story": "学习时需要循序渐进，复习时又想迅速定位某个语法点。知识库把学习路径放进分级导航，用搜索和页内目录支持随时查阅。",
+  "features": [
+    "按学习顺序组织章节",
+    "把语法规则和场景例句分开整理",
+    "从页内目录跳转到具体用法"
+  ],
+  "tech": [
+    "Markdown",
+    "MkDocs",
+    "Material for MkDocs"
+  ],
+  "service": "custom",
+  "order": 50,
+  "featured": false,
+  "published": true,
+  "kind": "自研作品",
+  "cover": "/project-images/english-note/cover.jpg",
+  "gallery": [
+    {
+      "image": "/project-images/english-note/detail.jpg",
+      "caption": "疑问句专题与章节导航"
+    }
+  ],
+  "url": "",
+  "source": ""
+}

@@ -1,0 +1,30 @@
+{
+  "title": "铁馆指南 · 健身训练手册",
+  "category": "网站建设",
+  "summary": "从增肌和减脂两种目标出发，快速查找训练计划、动作示范和饮食建议。",
+  "story": "站在器械旁查动作时，读者往往只想知道下一组该练什么。手册将训练计划、动作库和常见问题放在同一页，方便在手机上来回查看。",
+  "features": [
+    "按训练目标对照两套计划",
+    "在动作库中查看动作详情和肌肉图示",
+    "通过页内导航快速切换训练与饮食章节"
+  ],
+  "tech": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "service": "personal",
+  "order": 10,
+  "featured": true,
+  "published": true,
+  "kind": "自研作品",
+  "cover": "/project-images/fitness/cover.jpg",
+  "gallery": [
+    {
+      "image": "/project-images/fitness/detail.jpg",
+      "caption": "增肌和减脂计划对照"
+    }
+  ],
+  "url": "",
+  "source": ""
+}

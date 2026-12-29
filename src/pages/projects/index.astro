@@ -1,0 +1,38 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import CTA from "../../components/CTA.astro";
+import { categories } from "../../data/project-options";
+import { projects } from "../../data/projects";
+
+const filters = categories.filter(category => projects.some(p => p.category === category));
+---
+<Layout title="作品案例" description="浏览网站建设、内容平台、数据工具和浏览器游戏的实际界面与功能。">
+  <section class="container-site pt-12 sm:pt-16">
+    <h1 class="text-4xl font-black text-ink-strong sm:text-5xl">作品案例</h1>
+    <div class="my-9 flex flex-wrap gap-2 border-b border-line pb-5" role="group" aria-label="按作品类型筛选">
+      {["全部作品", ...filters].map((category, i) => (
+        <button type="button" data-filter={i ? category : ""} aria-pressed={i === 0}
+          class="cursor-pointer rounded-full px-4 py-2 text-sm font-medium text-muted hover:bg-brand-soft aria-pressed:bg-brand aria-pressed:text-white">
+          {category}
+        </button>
+      ))}
+    </div>
+    <div class="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map(project => <ProjectCard project={project} />)}
+    </div>
+    {!projects.length && <p>作品整理中。</p>}
+  </section>
+  <CTA />
+</Layout>
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  for (const button of filters) {
+    button.addEventListener("click", () => {
+      filters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      document.querySelectorAll<HTMLElement>("[data-category]").forEach(card => {
+        card.hidden = !!button.dataset.filter && card.dataset.category !== button.dataset.filter;
+      });
+    });
+  }
+</script>

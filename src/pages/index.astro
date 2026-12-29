@@ -1,10 +1,13 @@
 ---
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
 import CTA from "../components/CTA.astro";
 import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { businesses, softwareServices, site } from "../data/site";
 
+const featured = projects.filter(p => p.featured).slice(0, 3);
 const software = businesses.find((b) => b.slug === "software")!;
 const stepIcons = ["target", "layers", "code", "send"] as const;
 ---
@@ -30,8 +33,8 @@ const stepIcons = ["target", "layers", "code", "send"] as const;
         <p class="mt-5 text-2xl font-semibold text-white/95">{site.tagline}</p>
         <p class="mt-5 max-w-2xl text-lg leading-8 text-white/75">{site.description}</p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href="#businesses" class="btn bg-star text-brand-strong hover:bg-star/90">
-            查看开发服务
+          <a href="/projects/" class="btn bg-star text-brand-strong hover:bg-star/90">
+            查看作品
             <Icon name="arrow-right" class="h-4 w-4" />
           </a>
           <a href="/pricing/" class="btn border border-white/30 bg-white/10 text-white hover:bg-white/15">
@@ -57,6 +60,18 @@ const stepIcons = ["target", "layers", "code", "send"] as const;
       ))}
     </div>
   </section>
+
+  {featured.length > 0 && (
+    <section class="container-site pb-16 sm:pb-20">
+      <div class="mb-8 flex items-end justify-between border-t border-line pt-12">
+        <h2 class="section-title">精选作品</h2>
+        <a href="/projects/" class="text-sm font-semibold text-brand dark:text-star">全部作品 →</a>
+      </div>
+      <div class="grid gap-8 md:grid-cols-3">
+        {featured.map(project => <ProjectCard project={project} />)}
+      </div>
+    </section>
+  )}
 
   <!-- 服务模式 -->
   <section class="bg-soft py-20 sm:py-24">

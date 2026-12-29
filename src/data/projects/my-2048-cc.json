@@ -1,0 +1,30 @@
+{
+  "title": "星图与尘埃的游戏库",
+  "category": "互动游戏",
+  "summary": "打开浏览器就能玩 2048、贪吃蛇和跑酷，还可以观看机器人自动挑战。",
+  "story": "同一款游戏要适应电脑键盘和触摸屏。游戏库用统一入口连接不同玩法，每款游戏都有独立链接，可以直接分享给朋友。",
+  "features": [
+    "按类别查找小游戏，切换明暗主题",
+    "2048 支持键盘方向键和触屏滑动",
+    "部分游戏可在手动操作和机器人之间切换"
+  ],
+  "tech": [
+    "Vue 3",
+    "TypeScript",
+    "Vite"
+  ],
+  "service": "custom",
+  "order": 40,
+  "featured": false,
+  "published": true,
+  "kind": "自研作品",
+  "cover": "/project-images/my-2048-cc/cover.jpg",
+  "gallery": [
+    {
+      "image": "/project-images/my-2048-cc/detail.jpg",
+      "caption": "2048 实际对局与得分面板"
+    }
+  ],
+  "url": "https://zhenda-hub.github.io/my-2048-cc/",
+  "source": ""
+}

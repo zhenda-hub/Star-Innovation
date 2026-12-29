@@ -1,0 +1,29 @@
+{
+  "title": "星图与尘埃 · 个人博客",
+  "category": "内容平台",
+  "summary": "在一个站点里持续发表文章，整理专题，并集中展示个人项目。",
+  "story": "博客按时间更新，项目却需要长期可见。首页展示最新文章，单独的项目页按用途整理作品，让读者可以从不同入口探索内容。",
+  "features": [
+    "首页展示近期文章",
+    "按标签和分类浏览内容",
+    "独立项目页汇总网站与工具"
+  ],
+  "tech": [
+    "Hugo",
+    "Markdown"
+  ],
+  "service": "personal",
+  "order": 60,
+  "featured": false,
+  "published": true,
+  "kind": "自研作品",
+  "cover": "/project-images/blog/cover.jpg",
+  "gallery": [
+    {
+      "image": "/project-images/blog/detail.jpg",
+      "caption": "按用途整理的项目目录"
+    }
+  ],
+  "url": "",
+  "source": ""
+}

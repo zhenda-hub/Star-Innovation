@@ -1,0 +1,35 @@
+{
+  "title": "在线词云生成平台",
+  "category": "数据工具",
+  "summary": "上传文件或粘贴文本，跟踪生成进度，查看中英文词云。",
+  "story": "长文本处理需要时间。平台把生成工作交给后台任务队列，让用户可以在列表中查看进度，并在刷新页面后找回任务。",
+  "features": [
+    "支持上传文件和直接输入文本",
+    "使用异步队列处理生成请求",
+    "查看历史任务和词云结果"
+  ],
+  "tech": [
+    "Vue 3",
+    "FastAPI",
+    "Redis",
+    "Celery"
+  ],
+  "service": "custom",
+  "order": 20,
+  "featured": true,
+  "published": true,
+  "kind": "自研作品",
+  "cover": "/project-images/word-cloud/chinese.png",
+  "gallery": [
+    {
+      "image": "/project-images/word-cloud/ui.png",
+      "caption": "文件上传与任务列表"
+    },
+    {
+      "image": "/project-images/word-cloud/english.png",
+      "caption": "英文文本生成的词云"
+    }
+  ],
+  "url": "",
+  "source": ""
+}

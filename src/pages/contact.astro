@@ -3,6 +3,7 @@ import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { offers, custom } from "../data/services";
+import { projects } from "../data/projects";
 import { site } from "../data/site";
 
 const contactMethods = [
@@ -122,6 +123,9 @@ const contactMethods = [
           </div>
         </div>
         <div>
+          <datalist id="references">
+            {projects.map(p => <option value={p.slug}>{p.title}</option>)}
+          </datalist>
           <label for="message" class="mb-1.5 block text-sm font-medium text-ink-strong">需求描述</label>
           <textarea
             id="message"
@@ -148,7 +152,13 @@ const contactMethods = [
   const form = document.querySelector<HTMLFormElement>("#contact-form")!;
   const topicSelect = form.querySelector<HTMLSelectElement>("#topic")!;
   const price = form.querySelector<HTMLOutputElement>("#price")!;
-  const requested = new URLSearchParams(location.search).get("service");
+  const query = new URLSearchParams(location.search);
+  const requested = query.get("service");
+  const reference = Array.from(form.querySelectorAll<HTMLOptionElement>("#references option"))
+    .find(item => item.value === query.get("project"));
+  const messageField = form.querySelector<HTMLTextAreaElement>("#message")!;
+  if (reference && !messageField.value) messageField.value = `参考作品：${reference.text}\n我的需求：`;
+
   if (requested && Array.from(topicSelect.options).some((option) => option.value === requested)) {
     topicSelect.value = requested;
   }

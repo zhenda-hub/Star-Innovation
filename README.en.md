@@ -36,6 +36,7 @@ npx wrangler pages deploy dist --project-name star-innovation
 |------|-------|
 | Home | `/` |
 | Software Development | `/software/` |
+| Projects | `/projects/` · `/projects/[slug]/` |
 | Services and pricing | `/pricing/` |
 | About | `/about/` |
 | Contact | `/contact/` |
@@ -47,7 +48,11 @@ Edit `src/data/services.json` for pricing and inquiry options. Customers send in
 
 Run `npm run admin` and open [Keystatic](http://127.0.0.1:4322/keystatic/) or the [live site](http://127.0.0.1:4322/). Keep the unauthenticated editor on loopback only. Saving writes company, software, services and FAQ JSON files under `src/data/` without committing or deploying. Only this command uses `astro.admin.mjs`. Deploy the static `dist/` from `npm run build` with the default config.
 
-After building, run `node --test tests/pricing.test.mjs` to check prices and inquiry links.
+After building, run `node --test` to check prices and inquiry links.
+
+### Projects
+
+Manage projects at `/keystatic/collection/projects` locally. Use lowercase slugs, HTTPS links, and PNG, JPEG, WebP or AVIF screenshots. New projects default to draft. Only published entries and their referenced images are built. The first three featured projects by ascending order appear on the homepage. Drafts can still be tracked by Git.
 
 ## Project Structure
 

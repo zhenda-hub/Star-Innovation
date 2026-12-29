@@ -39,7 +39,13 @@ test("静态产物不包含 Keystatic 管理页、脚本或接口", () => {
   for (const file of readdirSync(root, { recursive: true })) {
     assert.doesNotMatch(file, /keystatic/i);
     if (/\.(html|js|mjs)$/i.test(file)) {
-      assert.doesNotMatch(readFileSync(new URL(file.replaceAll("\\", "/"), root), "utf8"), /keystatic/i);
+      const content = readFileSync(new URL(file.replaceAll("\\", "/"), root), "utf8");
+      // Public case studies may name Keystatic in their technology list.
+      assert.doesNotMatch(content, /(?:@|\/)keystatic\b/i, file);
+      const scripts = file.endsWith(".html")
+        ? [...content.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(m => m[0]).join("\n")
+        : content;
+      assert.doesNotMatch(scripts, /keystatic/i, file);
     }
   }
 });
