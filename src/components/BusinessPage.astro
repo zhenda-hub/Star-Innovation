@@ -3,7 +3,7 @@ import CTA from "./CTA.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import SectionHeading from "./SectionHeading.astro";
-import { accentClasses, type Business } from "../data/site";
+import { site, accentClasses, type Business } from "../data/site";
 
 interface Props {
   business: Business;
@@ -20,7 +20,7 @@ const accent = accentClasses[business.accent];
       style="background-image: radial-gradient(circle at 75% 20%, rgba(255,255,255,0.5) 0, transparent 40%), radial-gradient(circle at 20% 85%, rgba(255,255,255,0.3) 0, transparent 45%);"
     ></div>
     <div class="container-site relative py-16 sm:py-20 lg:py-24">
-      <p class="text-sm font-semibold uppercase tracking-[0.22em] text-white/80">星动科技 · 服务介绍</p>
+      <p class="text-sm font-semibold uppercase tracking-[0.22em] text-white/80">{site.name} · 服务介绍</p>
       <div class="mt-5 flex items-center gap-4">
         <span class="grid h-14 w-14 place-items-center rounded-xl bg-white/15 backdrop-blur">
           <Icon name={business.icon} class="h-7 w-7" />

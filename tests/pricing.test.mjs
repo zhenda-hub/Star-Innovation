@@ -1,24 +1,45 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
+const decode = (text) => text.replaceAll("&quot;", '"').replaceAll("&#39;", "'")
+  .replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
 const html = (page) => readFileSync(new URL(`../dist/${page}/index.html`, import.meta.url), "utf8");
-const pricing = html("pricing");
-const contact = html("contact");
+const pricing = decode(html("pricing"));
+const contact = decode(html("contact"));
 
 test("四款公开报价和定制入口与咨询表单一致", () => {
-  const products = [
-    ["consulting", "技术咨询", "¥99"],
-    ["python", "Python 自动化工具", "¥499 起"],
-    ["personal", "个人展示网站", "¥599 起"],
-    ["company", "企业官网", "¥1,999 起"],
-    ["custom", "定制开发", "按需报价"],
-  ];
+  const products = JSON.parse(readFileSync(new URL("../src/data/services.json", import.meta.url), "utf8"));
+  assert.deepEqual(Object.keys(products).sort(), ["company", "consulting", "custom", "personal", "python"]);
   assert.equal(pricing.match(/<article /g)?.length, 4);
-  for (const [id, title, price] of products) {
+  for (const [id, { title, price }] of Object.entries(products)) {
     assert.ok(pricing.includes(`/contact/?service=${id}#contact-form`), id);
-    const card = id === "custom" ? pricing : pricing.split(`id="${id}"`)[1].split("</article>")[0];
+    const card = id === "custom" ? pricing.split("</article>").at(-1) : pricing.split(`id="${id}"`)[1].split("</article>")[0];
     assert.ok(card.includes(title) && card.includes(price), title);
     assert.ok(contact.includes(`value="${id}" data-price="${price}">${title}</option>`), id);
+  }
+});
+
+test("CMS 公司信息、服务介绍与常见问题同步到站点", () => {
+  const data = (file) => JSON.parse(readFileSync(new URL(`../src/data/${file}.json`, import.meta.url), "utf8"));
+  const home = decode(html("."));
+  const company = data("company");
+  for (const key of ["name", "enName", "description", "tagline"]) assert.ok(home.includes(company[key]), key);
+  for (const key of ["email", "phone", "address"]) assert.ok(contact.includes(company[key]), key);
+  for (const item of Object.values(data("software"))) {
+    assert.ok(home.includes(item.title) && home.includes(item.description));
+  }
+  for (const item of data("faq").questions) {
+    assert.ok(pricing.includes(item.question) && pricing.includes(item.answer));
+  }
+});
+
+test("静态产物不包含 Keystatic 管理页、脚本或接口", () => {
+  const root = new URL("../dist/", import.meta.url);
+  for (const file of readdirSync(root, { recursive: true })) {
+    assert.doesNotMatch(file, /keystatic/i);
+    if (/\.(html|js|mjs)$/i.test(file)) {
+      assert.doesNotMatch(readFileSync(new URL(file.replaceAll("\\", "/"), root), "utf8"), /keystatic/i);
+    }
   }
 });

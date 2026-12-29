@@ -13,7 +13,7 @@ const values = [
 ] as const;
 ---
 
-<Layout title="关于我们" description="了解星动科技的软件开发服务、项目验收与交付方式。">
+<Layout title="关于我们" description={`了解${site.name}的软件开发服务、项目验收与交付方式。`}>
   <section class="relative isolate overflow-hidden bg-brand-strong text-white">
     <div
       class="pointer-events-none absolute inset-0 opacity-25"
@@ -21,7 +21,7 @@ const values = [
     ></div>
     <div class="container-site relative py-16 sm:py-20">
       <p class="text-sm font-semibold uppercase tracking-[0.22em] text-star">关于我们</p>
-      <h1 class="mt-4 text-4xl font-black tracking-tight sm:text-5xl">我们是星动科技</h1>
+      <h1 class="mt-4 text-4xl font-black tracking-tight sm:text-5xl">我们是{site.name}</h1>
       <p class="mt-4 max-w-2xl text-base leading-7 text-white/80">{site.description}</p>
     </div>
   </section>
@@ -29,7 +29,7 @@ const values = [
   <section class="container-site py-16 sm:py-20">
     <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
       <SectionHeading
-        eyebrow="星动科技"
+        eyebrow={site.name}
         title="从日常工作中找开发需求"
         description="客户总在询问产品规格，可以先做一个方便检索的产品页。如果每天都要手工汇总多份表格，可以先写一个自动生成报表的小工具。"
       />

@@ -41,7 +41,20 @@ npx wrangler pages deploy dist --project-name star-innovation
 | 联系我们 | `/contact/` |
 | 404 | `/404` |
 
-在 `src/data/services.ts` 维护标准服务和定制报价。报价页与咨询表单共享数据。表单打开本机邮件应用，需手动发送。
+在 `src/data/services.json` 维护标准服务和定制报价。报价页与咨询表单共享数据。表单打开本机邮件应用，需手动发送。
+
+### Keystatic 本地后台
+
+运行 `npm run admin` 后打开 [本地后台](http://127.0.0.1:4322/keystatic/)，在 [同端口首页](http://127.0.0.1:4322/) 预览。无需登录，仅限本机，勿对外开放端口。保存直接更新本地 JSON，不自动提交、推送或部署。
+
+`keystatic.config.ts` 定义四个表单，对应 `src/data/` 下的文件。
+
+- `company.json` 管理名称、首页标语、简介和联系方式。
+- `software.json` 管理首页与软件开发页的三类服务介绍。
+- `services.json` 管理四款产品和定制开发的名称、报价、周期及交付范围。保留产品键名，咨询链接依赖这些标识。
+- `faq.json` 管理报价页问答，可添加、排序和删除，至少保留一项。
+
+仅本地启动命令使用 `astro.admin.mjs`。生产环境保持 `npm run build` 和 `dist/`，不指定后台配置。普通静态预览需重新构建才能反映修改。
 
 构建后运行 `node --test tests/pricing.test.mjs` 检查服务报价和咨询入口。
 
@@ -50,7 +63,7 @@ npx wrangler pages deploy dist --project-name star-innovation
 ```
 src/
 ├── components/     # 组件（Header/Footer/BusinessCard 等）
-├── data/site.ts    # 站点与业务内容（数据驱动，业务文案集中于此）
+├── data/          # CMS 内容与业务配置
 ├── layouts/        # 布局
 ├── pages/          # 页面
 ├── scripts/        # 客户端脚本（主题切换）
@@ -59,7 +72,7 @@ src/
 
 ## 内容维护
 
-在 `src/data/site.ts` 维护软件服务。外贸与美容医疗保留数据和页面源码，页面文件名以 `_` 开头，不生成路由。恢复时移除对应文件名前缀并更新导航和咨询入口。
+在 `src/data/software.json` 维护软件服务。外贸与美容医疗保留数据和页面源码，页面文件名以 `_` 开头，不生成路由。恢复时移除对应文件名前缀并更新导航和咨询入口。
 
 ## 分支约定
 

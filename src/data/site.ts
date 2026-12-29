@@ -1,15 +1,7 @@
-export const site = {
-  name: "星动科技",
-  enName: "Star Innovation",
-  tagline: "为中小企业提供软件开发服务",
-  description:
-    "星动科技为企业搭建官网、开发微信小程序和 H5 应用，也为团队定制业务系统和自动化工具。",
-  email: "msoft77564532@outlook.com",
-  phone: "+86 151-3537-6773",
-  address: "中国 · 北京",
-  beian: "",
-  copyright: "© 2026 星动科技 Star Innovation. 保留所有权利。",
-};
+import company from "./company.json";
+import software from "./software.json";
+
+export const site = company;
 
 export type BusinessAccent = "export" | "software" | "beauty";
 export type IconName =
@@ -51,24 +43,9 @@ export type Business = {
 };
 
 export const softwareServices = [
-  {
-    id: "web",
-    icon: "globe",
-    title: "网站建设",
-    description: "搭建企业官网、产品展示站和活动落地页，方便客户在手机和电脑上查看产品、提交咨询。",
-  },
-  {
-    id: "apps",
-    icon: "code",
-    title: "应用与系统定制",
-    description: "开发微信小程序、H5 应用和内部管理系统，处理预约、订单跟踪和客户管理。",
-  },
-  {
-    id: "automation",
-    icon: "layers",
-    title: "自动化工具",
-    description: "用 Python 脚本和 API 对接现有工具，自动合并表格、核对数据、生成报表。",
-  },
+  { id: "web", icon: "globe", ...software.web },
+  { id: "apps", icon: "code", ...software.apps },
+  { id: "automation", icon: "layers", ...software.automation },
 ] as const;
 
 export const businesses: Business[] = [

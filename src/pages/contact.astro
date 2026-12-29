@@ -26,7 +26,7 @@ const contactMethods = [
 ] as const;
 ---
 
-<Layout title="联系我们" description="联系星动科技，咨询软件开发方案、报价和交付周期。">
+<Layout title="联系我们" description={`联系${site.name}，咨询软件开发方案、报价和交付周期。`}>
   <section class="relative isolate overflow-hidden bg-brand-strong text-white">
     <div
       class="pointer-events-none absolute inset-0 opacity-25"
@@ -69,7 +69,7 @@ const contactMethods = [
         description="填写信息后，请在邮件客户端中确认发送。也可以直接使用上方邮箱联系我们。"
       />
 
-      <form id="contact-form" data-email={site.email} class="card-surface scroll-mt-24 space-y-5 p-6 sm:p-8">
+      <form id="contact-form" data-company={site.name} data-email={site.email} class="card-surface scroll-mt-24 space-y-5 p-6 sm:p-8">
         <div>
           <label for="topic" class="mb-1.5 block text-sm font-medium text-ink-strong">咨询服务</label>
           <select
@@ -166,7 +166,7 @@ const contactMethods = [
     const email = data.get("email") as string;
     const topic = topicSelect.selectedOptions[0].text;
     const message = data.get("message") as string;
-    const subject = `【星动科技官网咨询】${topic} — ${name}`;
+    const subject = `【${form.dataset.company}官网咨询】${topic} — ${name}`;
     const body = `姓名：${name}\n邮箱：${email}\n咨询服务：${topic}\n${price.value}\n预算：${data.get("budget") || "待定"}\n期望交付时间：${data.get("deadline") || "待定"}\n\n需求描述：\n${message}`;
     const mailto = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailto;

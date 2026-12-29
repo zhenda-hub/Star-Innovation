@@ -41,7 +41,11 @@ npx wrangler pages deploy dist --project-name star-innovation
 | Contact | `/contact/` |
 | 404 | `/404` |
 
-Edit `src/data/services.ts` for pricing and inquiry options. Customers send inquiries through their mail app.
+Edit `src/data/services.json` for pricing and inquiry options. Customers send inquiries through their mail app.
+
+### Local Keystatic editor
+
+Run `npm run admin` and open [Keystatic](http://127.0.0.1:4322/keystatic/) or the [live site](http://127.0.0.1:4322/). Keep the unauthenticated editor on loopback only. Saving writes company, software, services and FAQ JSON files under `src/data/` without committing or deploying. Only this command uses `astro.admin.mjs`. Deploy the static `dist/` from `npm run build` with the default config.
 
 After building, run `node --test tests/pricing.test.mjs` to check prices and inquiry links.
 
@@ -50,7 +54,7 @@ After building, run `node --test tests/pricing.test.mjs` to check prices and inq
 ```
 src/
 ├── components/     # components (Header/Footer/BusinessCard, etc.)
-├── data/site.ts    # site & business content (data-driven, all copy lives here)
+├── data/           # CMS content and business settings
 ├── layouts/        # layouts
 ├── pages/          # pages
 ├── scripts/        # client-side scripts (theme toggle)
@@ -59,7 +63,7 @@ src/
 
 ## Content Maintenance
 
-Edit softwareServices in `src/data/site.ts`. The two inactive business pages retain their data and use underscore-prefixed filenames to exclude routes. Remove the prefix and restore navigation and contact options to reactivate them.
+Edit softwareServices in `src/data/software.json`. The two inactive business pages retain their data and use underscore-prefixed filenames to exclude routes. Remove the prefix and restore navigation and contact options to reactivate them.
 
 ## Branching Convention
 
