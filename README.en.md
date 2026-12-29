@@ -36,9 +36,14 @@ npx wrangler pages deploy dist --project-name star-innovation
 |------|-------|
 | Home | `/` |
 | Software Development | `/software/` |
+| Services and pricing | `/pricing/` |
 | About | `/about/` |
 | Contact | `/contact/` |
 | 404 | `/404` |
+
+Edit `src/data/services.ts` for pricing and inquiry options. Customers send inquiries through their mail app.
+
+After building, run `node --test tests/pricing.test.mjs` to check prices and inquiry links.
 
 ## Project Structure
 

@@ -36,9 +36,14 @@ npx wrangler pages deploy dist --project-name star-innovation
 |------|------|
 | 首页 | `/` |
 | 软件开发 | `/software/` |
+| 服务与报价 | `/pricing/` |
 | 关于我们 | `/about/` |
 | 联系我们 | `/contact/` |
 | 404 | `/404` |
+
+在 `src/data/services.ts` 维护标准服务和定制报价。报价页与咨询表单共享数据。表单打开本机邮件应用，需手动发送。
+
+构建后运行 `node --test tests/pricing.test.mjs` 检查服务报价和咨询入口。
 
 ## 目录结构
 
