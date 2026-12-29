@@ -20,7 +20,7 @@ const accent = accentClasses[business.accent];
       style="background-image: radial-gradient(circle at 75% 20%, rgba(255,255,255,0.5) 0, transparent 40%), radial-gradient(circle at 20% 85%, rgba(255,255,255,0.3) 0, transparent 45%);"
     ></div>
     <div class="container-site relative py-16 sm:py-20 lg:py-24">
-      <p class="text-sm font-semibold uppercase tracking-[0.22em] text-white/80">星动科技 · 业务板块</p>
+      <p class="text-sm font-semibold uppercase tracking-[0.22em] text-white/80">星动科技 · 服务介绍</p>
       <div class="mt-5 flex items-center gap-4">
         <span class="grid h-14 w-14 place-items-center rounded-xl bg-white/15 backdrop-blur">
           <Icon name={business.icon} class="h-7 w-7" />
@@ -36,12 +36,12 @@ const accent = accentClasses[business.accent];
     <SectionHeading
       eyebrow="服务内容"
       title={`${business.title}核心能力`}
-      description="围绕目标、内容、执行与数据形成完整闭环，覆盖从前期诊断到长期复盘的关键环节。"
+      description="先梳理需求，再根据使用场景选择合适的方案。"
     />
     <div class="mt-10 grid gap-5 md:grid-cols-2">
       {
         business.capabilities.map((item, index) => (
-          <article class="card-surface flex gap-4 p-6">
+          <article id={item.id} class="card-surface scroll-mt-24 flex gap-4 p-6">
             <span class={`grid h-11 w-11 shrink-0 place-items-center rounded-lg text-sm font-bold text-white ${accent.bg}`}>
               0{index + 1}
             </span>
@@ -77,8 +77,5 @@ const accent = accentClasses[business.accent];
     </div>
   </section>
 
-  <CTA
-    title={`需要针对${business.navTitle}业务做整体规划？`}
-    description="把阶段目标、现有资源与后续细化需求发给我们，我们将从整体框架开始推进，逐步落地。"
-  />
+  <CTA />
 </Layout>

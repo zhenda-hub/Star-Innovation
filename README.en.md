@@ -2,7 +2,7 @@
 
 [中文](./README.md) | English
 
-The official website of **Star Innovation** (星动科技), focused on three business lines — **Foreign Trade**, **Software Development**, and **Beauty & Medical** — helping enterprises build more sustainable growth through data, content, and global collaboration.
+Star Innovation offers websites, custom applications, business systems and automation tools.
 
 ## Live URL
 
@@ -35,9 +35,7 @@ npx wrangler pages deploy dist --project-name star-innovation
 | Page | Route |
 |------|-------|
 | Home | `/` |
-| Foreign Trade | `/foreign-trade/` |
 | Software Development | `/software/` |
-| Beauty & Medical | `/beauty-medical/` |
 | About | `/about/` |
 | Contact | `/contact/` |
 | 404 | `/404` |
@@ -56,7 +54,7 @@ src/
 
 ## Content Maintenance
 
-All copy for the three business lines (Foreign Trade / Software Development / Beauty & Medical) — capabilities and service processes — lives in `src/data/site.ts`. Adding or adjusting business content requires no changes to page components.
+Edit softwareServices in `src/data/site.ts`. The two inactive business pages retain their data and use underscore-prefixed filenames to exclude routes. Remove the prefix and restore navigation and contact options to reactivate them.
 
 ## Branching Convention
 

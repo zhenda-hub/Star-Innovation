@@ -2,7 +2,7 @@
 import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import { site } from "../data/site";
+import { site, softwareServices } from "../data/site";
 
 const contactMethods = [
   {
@@ -25,7 +25,7 @@ const contactMethods = [
 ] as const;
 ---
 
-<Layout title="联系我们" description="与星动科技取得联系，聊聊你的业务目标与增长规划。">
+<Layout title="联系我们" description="联系星动科技，咨询软件开发方案、报价和交付周期。">
   <section class="relative isolate overflow-hidden bg-brand-strong text-white">
     <div
       class="pointer-events-none absolute inset-0 opacity-25"
@@ -33,9 +33,9 @@ const contactMethods = [
     ></div>
     <div class="container-site relative py-16 sm:py-20">
       <p class="text-sm font-semibold uppercase tracking-[0.22em] text-star">联系我们</p>
-      <h1 class="mt-4 text-4xl font-black tracking-tight sm:text-5xl">聊聊你的业务目标</h1>
+      <h1 class="mt-4 text-4xl font-black tracking-tight sm:text-5xl">聊聊你的开发需求</h1>
       <p class="mt-4 max-w-2xl text-base leading-7 text-white/80">
-        无论是想了解某个业务板块，还是需要整体规划，欢迎通过以下方式与我们取得联系。
+        可以直接通过电话或邮件咨询网站、应用和自动化工具的开发费用与工期。
       </p>
     </div>
   </section>
@@ -65,7 +65,7 @@ const contactMethods = [
       <SectionHeading
         eyebrow="合作咨询"
         title="告诉我们你的需求"
-        description="填写下方表单，我们会尽快回复。内容越具体，越有助于我们给出针对性的初步建议。"
+        description="填写信息后，请在邮件客户端中确认发送。也可以直接使用上方邮箱联系我们。"
       />
 
       <form id="contact-form" data-email={site.email} class="card-surface space-y-5 p-6 sm:p-8">
@@ -94,16 +94,14 @@ const contactMethods = [
           </div>
         </div>
         <div>
-          <label for="topic" class="mb-1.5 block text-sm font-medium text-ink-strong">咨询板块</label>
+          <label for="topic" class="mb-1.5 block text-sm font-medium text-ink-strong">项目类型</label>
           <select
             id="topic"
             name="topic"
             class="w-full rounded-lg border border-line bg-bg px-4 py-2.5 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
           >
-            <option>外贸服务</option>
-            <option>软件开发</option>
-            <option>美容医疗</option>
-            <option>整体合作咨询</option>
+            {softwareServices.map((service) => <option>{service.title}</option>)}
+            <option>其他开发需求</option>
           </select>
         </div>
         <div>
@@ -113,16 +111,16 @@ const contactMethods = [
             name="message"
             rows={5}
             required
-            placeholder="简单描述你的业务目标、现状与期望的合作方向……"
+            placeholder="例如，需要一个能展示产品、接收询价的企业官网，希望下月上线。"
             class="w-full resize-y rounded-lg border border-line bg-bg px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-subtle focus:border-brand focus:ring-2 focus:ring-brand/20"
           ></textarea>
         </div>
         <button type="submit" class="btn btn-primary w-full sm:w-auto">
-          提交咨询
+          打开邮件客户端
           <Icon name="send" class="h-4 w-4" />
         </button>
         <p id="form-hint" class="text-xs text-subtle">
-          提交后将唤起你的邮件客户端发送咨询邮件。
+          如果没有打开邮件应用，请复制上方邮箱地址手动发送。
         </p>
       </form>
     </div>
@@ -139,7 +137,7 @@ const contactMethods = [
     const topic = data.get("topic") as string;
     const message = data.get("message") as string;
     const subject = `【星动科技官网咨询】${topic} — ${name}`;
-    const body = `姓名：${name}\n邮箱：${email}\n咨询板块：${topic}\n\n需求描述：\n${message}`;
+    const body = `姓名：${name}\n邮箱：${email}\n项目类型：${topic}\n\n需求描述：\n${message}`;
     const mailto = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailto;
   });

@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
-import { businesses, site } from "../data/site";
+import { softwareServices, site } from "../data/site";
 
 const year = new Date().getFullYear();
 ---
@@ -16,12 +16,12 @@ const year = new Date().getFullYear();
       </div>
 
       <div>
-        <h2 class="text-sm font-semibold text-ink-strong">业务板块</h2>
+        <h2 class="text-sm font-semibold text-ink-strong">开发服务</h2>
         <ul class="mt-4 space-y-2.5">
           {
-            businesses.map((b) => (
+            softwareServices.map((b) => (
               <li>
-                <a href={b.href} class="text-sm text-muted transition hover:text-brand">
+                <a href={`/software/#${b.id}`} class="text-sm text-muted transition hover:text-brand">
                   {b.title}
                 </a>
               </li>

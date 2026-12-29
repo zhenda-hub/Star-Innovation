@@ -1,9 +1,9 @@
 export const site = {
   name: "星动科技",
   enName: "Star Innovation",
-  tagline: "连接全球市场，驱动品牌增长",
+  tagline: "为中小企业提供软件开发服务",
   description:
-    "星动科技聚焦外贸、软件开发与美容医疗三大业务板块，以数据、内容和全球协作能力，帮助企业建立更可持续的增长方式。",
+    "星动科技为企业搭建官网、开发微信小程序和 H5 应用，也为团队定制业务系统和自动化工具。",
   email: "msoft77564532@outlook.com",
   phone: "+86 151-3537-6773",
   address: "中国 · 北京",
@@ -46,9 +46,30 @@ export type Business = {
   description: string;
   icon: IconName;
   accent: BusinessAccent;
-  capabilities: { title: string; description: string }[];
+  capabilities: { id?: string; title: string; description: string }[];
   process: { title: string; description: string }[];
 };
+
+export const softwareServices = [
+  {
+    id: "web",
+    icon: "globe",
+    title: "网站建设",
+    description: "搭建企业官网、产品展示站和活动落地页，方便客户在手机和电脑上查看产品、提交咨询。",
+  },
+  {
+    id: "apps",
+    icon: "code",
+    title: "应用与系统定制",
+    description: "开发微信小程序、H5 应用和内部管理系统，处理预约、订单跟踪和客户管理。",
+  },
+  {
+    id: "automation",
+    icon: "layers",
+    title: "自动化工具",
+    description: "用 Python 脚本和 API 对接现有工具，自动合并表格、核对数据、生成报表。",
+  },
+] as const;
 
 export const businesses: Business[] = [
   {
@@ -107,9 +128,9 @@ export const businesses: Business[] = [
     navTitle: "软件开发",
     tagline: "从需求到上线的定制开发",
     summary:
-      "面向企业与品牌，提供网站、小程序、业务系统与自动化工具的定制开发服务。",
+      "提供企业网站、微信小程序、H5 应用、业务系统和自动化工具开发。",
     description:
-      "围绕业务场景与真实使用流程，提供需求梳理、技术方案、开发交付与长期维护，让数字工具真正服务于业务增长。",
+      "从你现有的工作流程出发，一起确定第一版需要的功能、交付时间和验收方式。",
     icon: "code",
     accent: "software",
     capabilities: [
@@ -117,18 +138,7 @@ export const businesses: Business[] = [
         title: "需求梳理与方案设计",
         description: "结合业务目标与用户流程，输出功能清单、技术方案与迭代节奏。",
       },
-      {
-        title: "官网与品牌站点",
-        description: "定制企业官网、落地页与品牌站点，兼顾表达、性能与 SEO。",
-      },
-      {
-        title: "小程序与 H5 应用",
-        description: "面向微信生态与移动场景，开发小程序、H5 与轻量应用。",
-      },
-      {
-        title: "业务系统与自动化",
-        description: "搭建内部系统、数据看板与自动化流程，减少重复人工，提升协作效率。",
-      },
+      ...softwareServices,
     ],
     process: [
       {
